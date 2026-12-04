@@ -1,6 +1,14 @@
 # <Agent display name>: procedures
 
-## Primary execution paths
+**Contents**
+
+<!-- Links to the numbered `##` sections and, nested, to the coded subsections. -->
+
+1. [Primary execution paths](#1-primary-execution-paths)
+   - [P-<Name>: <display name>](#p-name-display-name)
+2. [Failure handling](#2-failure-handling)
+
+## 1. Primary execution paths
 
 <!-- One subsection per primary execution path: a subagent, a router branch, or, for a
 single-loop agent, the strategy prescribed by the prompt. Steps are numbered from 1 in each
@@ -26,7 +34,7 @@ flowchart TD
     s3 --> stop2(((OUT-Name)))
 ```
 
-## Failure handling
+## 2. Failure handling
 
 <!-- Tool errors only: which errors the agent is expected to recover from and how. -->
 

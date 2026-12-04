@@ -21,8 +21,8 @@ snake-case name of the agent, e.g. `footnote_enrichment_agent`, `paper_access_ag
 ```
 docs/agents_spec/<agent_name>/
 ├── core.md             # Architecture (graph, prompts, configuration), important info, changelog
-├── inputs_outputs.md   # Inputs and outputs of the agent, with example classes
-├── tools.md            # Tools grouped by shared state, each with a T-* code
+├── inputs_outputs.md   # Session state (S-* codes), inputs and outputs with example classes
+├── tools.md            # One section per tool, with a T-* code
 └── procedures.md       # Primary execution paths as numbered steps + activity diagrams
 ```
 
@@ -63,7 +63,11 @@ Follow the format rules below and the templates.
   does. Every tool code used in `procedures.md` is defined in `tools.md`.
 - Every node and edge of the execution graph appears in the diagram of `core.md`, and every
   prompt template in the templates table.
-- Every output class code used in `procedures.md` is defined in `inputs_outputs.md`.
+- Every output class code used in `procedures.md` and every state element code used in
+  `tools.md` or `procedures.md` is defined in `inputs_outputs.md`. Every state element is read or
+  modified by some tool.
+- The tables of contents list every `##` section and every coded subsection, and all their links
+  resolve.
 - The examples in `inputs_outputs.md` match the specified shapes (field names, types, required
   fields).
 - Mermaid blocks parse: wrap node labels containing parentheses, brackets, slashes or colons in
@@ -79,6 +83,14 @@ If the directory is new, add it to the `## Project structure` tree of `README.md
 
 - GitHub-flavored Markdown, one `#` title per file: `# <Agent display name>: <file topic>`.
 - Wrap lines at 100 characters, except tables, diagrams and JSON listings.
+- Right below the title, a table of contents: a `**Contents**` line followed by a list of links
+  to the `##` sections, and, nested below each, to its subsections that carry a code (`P-*`,
+  `IN-*`, `OUT-*`), labeled with their full heading text. GitHub anchors are the lowercased
+  heading without punctuation, spaces replaced by `-`: `## 1. Session state` ->
+  `#1-session-state`.
+- The `##` sections are numbered (`## 1. Agent architecture`), except the per-tool sections of
+  `tools.md`; their table of contents is then a numbered list matching the section numbers. Lower
+  levels are not numbered.
 - Diagrams are Mermaid (` ```mermaid `). Use `flowchart TD`; there is no native activity diagram
   type, so activity diagrams use the conventions in *procedures.md* below.
 
@@ -88,13 +100,15 @@ If the directory is new, add it to the `## Project structure` tree of `README.md
 | --- | --- | --- |
 | Tool | `T-<Verb>-<Object>` in Title-Kebab-Case, derived from the tool name | `T-Extract-Figure` |
 | Procedure | `P-<Name>` in Title-Kebab-Case | `P-Compose-Footnote` |
+| Session state element | `S-<Name>` in Title-Kebab-Case | `S-Extracted-Components` |
 | Input / output example class | `IN-<Name>` / `OUT-<Name>` | `OUT-Arxiv-Source` |
 
 Codes are unique within an agent's specification and referenced verbatim in the other files.
 
 ### core.md
 
-Exactly three `##` sections:
+Below the table of contents, a `**Purpose**` line (same level as `**Contents**`) followed
+by one or two sentences on what the agent is for. Then exactly three `##` sections:
 
 1. **Agent architecture**:
    - The paradigm in one sentence (ReAct, router + subagents, plan-and-execute, ...).
@@ -121,37 +135,46 @@ Exactly three `##` sections:
 
 ### inputs_outputs.md
 
-Exactly two `##` sections, **Inputs** and **Outputs**. Each has two `###` subsections:
-- **Specification**: for a structured value, the name of its model and a ` ```json ` listing of
-  its shape with `"<type: description>"` placeholders as values; for free-form text, a
-  description of what it must contain; for several values, a list (or a table) with one entry
-  per value. For inputs, add a table `| Prompt variable | Source |` mapping the prompt variables
-  to the inputs, including values derived from them (e.g. a rendered table of contents),
-  described in words, not with code.
-- **Examples**: one `####` subsection per *class* of input or output: a qualitatively different
-  kind of valid value the agent must handle or produce (e.g. "arXiv source", "PDF source",
-  "not found" for a resolution agent; "detailed citation" vs "group citation" for an input).
-  Each class has a code, one sentence on when it occurs, and a concrete, shortened example.
-  Errors, failures and degenerate results (limits hit, empty results) are **not** classes.
+Exactly three `##` sections:
+
+1. **Session state**: the state kept for one invocation (session) of the agent and read or
+   modified by its tools. Say when it is created and discarded, and who can see it, then a table
+   `| Code | Content | Represents |` with one row per state element: its `S-*` code, its type
+   and initial value or mutability (e.g. append-only), and what it represents for the agent's
+   task. If the agent has no session state, the section says so in one sentence.
+2. **Inputs** and 3. **Outputs**, each with two `###` subsections:
+
+   - **Specification**: for a structured value, the name of its model and a ` ```json ` listing of
+     its shape with `"<type: description>"` placeholders as values; for free-form text, a
+     description of what it must contain; for several values, a list (or a table) with one entry
+     per value. For inputs, add a table `| Prompt variable | Source |` mapping the prompt variables
+     to the inputs, including values derived from them (e.g. a rendered table of contents),
+     described in words, not with code.
+   - **Examples**: one `####` subsection per *class* of input or output: a qualitatively different
+     kind of valid value the agent must handle or produce (e.g. "arXiv source", "PDF source",
+     "not found" for a resolution agent; "detailed citation" vs "group citation" for an input).
+     Each class has a code, one sentence on when it occurs, and a concrete, shortened example.
+     Errors, failures and degenerate results (limits hit, empty results) are **not** classes.
 
 The output is what the agent itself answers (its final message, or the decoded value of it). If
-the agent also produces a result through its tools' state (e.g. a document built by the tools),
-describe it in the Outputs specification as the other kind of output, without example classes,
-and mention it in *Important info* of `core.md`.
+the agent also produces a result through the session state (e.g. a document built by the
+tools), describe it in the Outputs specification as the other kind of output, saying which state
+elements it is generated from, without example classes, and mention it in *Important info* of
+`core.md`.
 
 ### tools.md
 
 - No description of how the tools are exposed (MCP servers, transports, endpoints). The file may
   start with the facts common to all tools as the agent sees them, e.g. the addressing scheme of
   elements or that a tool error is returned to the agent, which can correct the call.
-- One `##` section per **tool group**: tools that share state. Start the section with the state:
-  what it holds, when it is created and discarded, which tools read and which modify it. Tools
-  that share no state each get their own `##` section with *State: none*.
-- One `###` subsection per tool, titled `` <code>: `<tool name>` ``, containing:
+- No sections other than the tools. The session state is defined in `inputs_outputs.md`; the
+  intro only links to it (or says there is none).
+- One `##` section per tool, titled `` <code>: `<tool name>` ``, containing:
   - a short description of what the tool does (not a copy of its description for the LLM);
   - **Input**: a table `| Argument | Type | Description |`;
   - **Output**: the type and a short example, or `None` for state-modifying tools;
-  - **State effect** (in groups with state): what is read or modified;
+  - **State effect** (if there is session state): which `S-*` elements are read or modified,
+    and how;
   - **Errors**: the conditions under which the tool returns an error to the agent.
 
 ### procedures.md

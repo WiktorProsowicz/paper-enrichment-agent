@@ -1,10 +1,18 @@
 # Footnote Enrichment Agent: core
 
+**Contents**
+
+1. [Agent architecture](#1-agent-architecture)
+2. [Important info](#2-important-info)
+3. [Changelog](#3-changelog)
+
+**Purpose**
+
 Composes a footnote that explains a single citation of a survey, out of excerpts (paragraphs,
 citation fragments, figures, equations) of the cited document, and writes a prelude introducing
 it.
 
-## Agent architecture
+## 1. Agent architecture
 
 A ReAct agent: an entry node builds the task from the request, then a single reason + act loop
 calls the enrichment tools until the LLM answers without calling a tool.
@@ -38,7 +46,7 @@ flowchart TD
 | `drop_sections_from_level` | The depth of the cited document's section hierarchy reproduced in the footnote. Components from deeper sections are grouped in their closest reproduced ancestor; `1` gives a flat footnote. |
 | `min_citation_match_threshold` | The fraction of a citation anchor that must match the paragraph text for `T-Extract-Paragraph-Citation` to accept it. Lower values tolerate more mistakes in the copied anchors. |
 
-## Important info
+## 2. Important info
 
 - **The footnote is the tools' state, not the LLM's answer.** The agent builds the footnote only
   by calling the extraction tools; the footnote is generated from the extracted components after
@@ -58,7 +66,7 @@ flowchart TD
   contains whatever was extracted so far (possibly nothing, untitled) and the prelude is replaced
   by a fixed message; it is not reported as an error.
 
-## Changelog
+## 3. Changelog
 
 | Date | Changes |
 | --- | --- |

@@ -1,6 +1,28 @@
 # <Agent display name>: inputs and outputs
 
-## Inputs
+**Contents**
+
+<!-- Links to the numbered `##` sections and, nested, to the coded subsections. -->
+
+1. [Session state](#1-session-state)
+2. [Inputs](#2-inputs)
+   - [IN-<Name>](#in-name)
+3. [Outputs](#3-outputs)
+   - [OUT-<Name>](#out-name)
+
+## 1. Session state
+
+<!-- The state kept for one session of the agent and read or modified by its tools: when it is
+created and discarded, who can see it. One row per element. If there is no state, replace the
+section's content with one sentence saying so. -->
+
+<When the state is created and discarded, who sees it.>
+
+| Code | Content | Represents |
+| --- | --- | --- |
+| `S-<Name>` | <type; initial value or mutability> | <what it represents for the agent's task> |
+
+## 2. Inputs
 
 ### Specification
 
@@ -30,7 +52,7 @@ Model: `<Model>`
 {}
 ```
 
-## Outputs
+## 3. Outputs
 
 ### Specification
 

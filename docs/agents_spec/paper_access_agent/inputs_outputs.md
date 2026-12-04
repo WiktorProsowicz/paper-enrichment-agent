@@ -1,6 +1,23 @@
 # Paper Access Agent: inputs and outputs
 
-## Inputs
+**Contents**
+
+1. [Session state](#1-session-state)
+2. [Inputs](#2-inputs)
+   - [IN-Full-Signature](#in-full-signature)
+   - [IN-Abbreviated-Signature](#in-abbreviated-signature)
+   - [IN-Unresolvable-Signature](#in-unresolvable-signature)
+3. [Outputs](#3-outputs)
+   - [OUT-Arxiv-Source](#out-arxiv-source)
+   - [OUT-Pdf-Source](#out-pdf-source)
+   - [OUT-Not-Found](#out-not-found)
+
+## 1. Session state
+
+None. Each tool is a stateless lookup in an external bibliographic service; nothing is kept
+between the tool calls apart from the conversation.
+
+## 2. Inputs
 
 ### Specification
 
@@ -40,7 +57,7 @@ a technical report, a malformed signature).
 J. Smith. Internal technical report on speech corpora. ACME Corp., 1998.
 ```
 
-## Outputs
+## 3. Outputs
 
 ### Specification
 

@@ -1,6 +1,12 @@
 # Paper Access Agent: procedures
 
-## Primary execution paths
+**Contents**
+
+1. [Primary execution paths](#1-primary-execution-paths)
+   - [P-Resolve-Paper-Access: Resolve a citation signature into a public source](#p-resolve-paper-access-resolve-a-citation-signature-into-a-public-source)
+2. [Failure handling](#2-failure-handling)
+
+## 1. Primary execution paths
 
 The agent has a single execution path: the reason + act loop follows the strategy given in the
 system prompt, which is a fixed decision chain over the source preference order (arXiv HTML >
@@ -53,7 +59,7 @@ flowchart TD
     s8 --> nf(((OUT-Not-Found)))
 ```
 
-## Failure handling
+## 2. Failure handling
 
 The agent does not retry a failed lookup with modified arguments; it moves on along the chain:
 

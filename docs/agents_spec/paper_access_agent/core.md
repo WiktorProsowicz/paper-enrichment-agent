@@ -1,10 +1,18 @@
 # Paper Access Agent: core
 
+**Contents**
+
+1. [Agent architecture](#1-agent-architecture)
+2. [Important info](#2-important-info)
+3. [Changelog](#3-changelog)
+
+**Purpose**
+
 Identifies the paper described by a citation signature and finds its best publicly available
 source (an arXiv HTML version or an open access PDF), together with its bibliographic metadata.
 The agent does not download the paper.
 
-## Agent architecture
+## 1. Agent architecture
 
 A ReAct agent: a single reason + act loop over four lookup tools. The final message is decoded
 into a `PaperAccessInfo` or `null`.
@@ -35,7 +43,7 @@ flowchart TD
 | --- | --- |
 | `openalex_max_results` | How many OpenAlex works `T-Search-OpenAlex` returns. Since the agent searches only once, a matching work ranked lower is never seen. |
 
-## Important info
+## 2. Important info
 
 - **The answer is the decoded final message.** It must be exactly a JSON `PaperAccessInfo` or
   `null`; any other text fails the invocation.
@@ -51,7 +59,7 @@ flowchart TD
 - **Each resolution is independent.** The agent keeps no memory between invocations, and the
   tools share no state.
 
-## Changelog
+## 3. Changelog
 
 | Date | Changes |
 | --- | --- |

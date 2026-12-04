@@ -1,6 +1,31 @@
 # Footnote Enrichment Agent: inputs and outputs
 
-## Inputs
+**Contents**
+
+1. [Session state](#1-session-state)
+2. [Inputs](#2-inputs)
+   - [IN-Detailed-Citation](#in-detailed-citation)
+   - [IN-Group-Citation](#in-group-citation)
+3. [Outputs](#3-outputs)
+   - [OUT-Focused-Prelude](#out-focused-prelude)
+   - [OUT-Overview-Prelude](#out-overview-prelude)
+
+## 1. Session state
+
+One state per enrichment session, created from the request's `reference_document` when the
+session starts and discarded with it. Only the tools read and modify it (see
+[tools.md](tools.md)); the agent sees it only through the tools' outputs.
+
+| Code | Content | Represents |
+| --- | --- | --- |
+| `S-Cited-Document` | `Document`, read-only | The cited document (`reference_document` of the request), the source of every extracted component. |
+| `S-Footnote-Title` | `str`, empty initially | The title of the footnote. |
+| `S-Extracted-Components` | Append-only list of component copies, each paired with the path of its source | The content of the footnote. Nothing can be removed or reordered; extracting the same element twice adds it twice. |
+
+The footnote is not stored in the state: it is generated from `S-Footnote-Title` and
+`S-Extracted-Components` when the agent finishes (see the Outputs below).
+
+## 2. Inputs
 
 ### Specification
 
@@ -68,7 +93,7 @@ describe the cited work's methodology.
 }
 ```
 
-## Outputs
+## 3. Outputs
 
 ### Specification
 
@@ -77,15 +102,15 @@ It is a concise, abstract-like introduction to the part of the cited document th
 into the footnote. It contains only the prelude: no reasoning, no report of the actions taken, no
 messages addressed to the user.
 
-The other kind of output is the **footnote** itself, produced through the state of the tools (see
-[tools.md](tools.md#enrichment-state)). It is a `Section`:
+The other kind of output is the **footnote** itself, generated from the session state when the
+agent finishes. It is a `Section`:
 
 ```json
 {
   "component_id": "<str: generated id>",
-  "title": "<str: set by T-Set-Footnote-Title, empty if never set>",
+  "title": "<str: S-Footnote-Title>",
   "components": [
-    "<Paragraph: a whole paragraph or a citation fragment>",
+    "<Paragraph: a whole paragraph or a citation fragment from S-Extracted-Components>",
     "<Figure: with all or the selected subfigures>",
     "<MathExpression: a standalone equation>",
     "<Section: mirrors a source section above drop_sections_from_level, with its id and title, holding the components above>"

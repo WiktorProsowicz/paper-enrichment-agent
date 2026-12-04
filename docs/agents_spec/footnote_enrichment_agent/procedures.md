@@ -1,6 +1,12 @@
 # Footnote Enrichment Agent: procedures
 
-## Primary execution paths
+**Contents**
+
+1. [Primary execution paths](#1-primary-execution-paths)
+   - [P-Compose-Footnote: Compose a footnote for a citation](#p-compose-footnote-compose-a-footnote-for-a-citation)
+2. [Failure handling](#2-failure-handling)
+
+## 1. Primary execution paths
 
 The agent has a single execution path: the reason + act loop follows the strategy given in the
 system prompt. The order of reading and extracting is up to the LLM; the steps below are the
@@ -8,7 +14,7 @@ prescribed one.
 
 ### P-Compose-Footnote: Compose a footnote for a citation
 
-Goal: fill the enrichment state with the excerpts of the cited document that explain the
+Goal: fill `S-Extracted-Components` with the excerpts of the cited document that explain the
 citation in its survey context, then give the footnote a title and a prelude.
 
 Trigger: every footnote enrichment request.
@@ -68,7 +74,7 @@ flowchart TD
     d9 -->|no| overview(((OUT-Overview-Prelude)))
 ```
 
-## Failure handling
+## 2. Failure handling
 
 The agent is expected to recover from every tool error by correcting the call:
 

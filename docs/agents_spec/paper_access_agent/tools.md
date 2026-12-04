@@ -1,13 +1,17 @@
 # Paper Access Agent: tools
 
-Each tool is a lookup in an external bibliographic service; the tools share no state. A tool
-error is returned to the agent with a hint on how to correct the call.
+**Contents**
 
-## OpenAlex search
+- [T-Search-OpenAlex: `scrape_metadata_from_openalex`](#t-search-openalex-scrape_metadata_from_openalex)
+- [T-Check-Arxiv-Html: `has_arxiv_html_version`](#t-check-arxiv-html-has_arxiv_html_version)
+- [T-Check-Arxiv-Pdf: `is_arxiv_pdf_location_correct`](#t-check-arxiv-pdf-is_arxiv_pdf_location_correct)
+- [T-Query-Unpaywall: `query_unpaywall`](#t-query-unpaywall-query_unpaywall)
 
-State: none.
+Each tool is a lookup in an external bibliographic service; the agent has no session state (see
+[inputs_outputs.md](inputs_outputs.md#1-session-state)). A tool error is returned to the agent
+with a hint on how to correct the call.
 
-### T-Search-OpenAlex: `scrape_metadata_from_openalex`
+## T-Search-OpenAlex: `scrape_metadata_from_openalex`
 
 Searches the OpenAlex catalog by title and returns up to `openalex_max_results` compact work
 summaries. The agent picks the work matching the signature's authors and year; it is the source of
@@ -35,11 +39,7 @@ means no match.
 - Empty title, OpenAlex unreachable or an invalid response -> "Pass a non-empty title derived from
   the citation signature, or retry later."
 
-## arXiv HTML check
-
-State: none.
-
-### T-Check-Arxiv-Html: `has_arxiv_html_version`
+## T-Check-Arxiv-Html: `has_arxiv_html_version`
 
 Checks whether an arXiv paper has an HTML version (on ar5iv), i.e. whether it can be used as the
 `arxiv` source. Papers submitted without LaTeX source have none.
@@ -56,11 +56,7 @@ Checks whether an arXiv paper has an HTML version (on ar5iv), i.e. whether it ca
 - Malformed ID, unknown paper (404), unexpected redirect or status, or arXiv unreachable -> the
   reason followed by "Verify the arXiv ID reported by OpenAlex."
 
-## arXiv PDF check
-
-State: none.
-
-### T-Check-Arxiv-Pdf: `is_arxiv_pdf_location_correct`
+## T-Check-Arxiv-Pdf: `is_arxiv_pdf_location_correct`
 
 Checks whether an arXiv PDF URL points to an existing PDF. Used for arXiv papers without an HTML
 version; the URL is built by the agent as `https://arxiv.org/pdf/<arxiv_id>`.
@@ -79,11 +75,7 @@ gives `false`, not an error.
   expected form.
 - arXiv unreachable -> "Failed to reach arXiv: ...".
 
-## Unpaywall query
-
-State: none.
-
-### T-Query-Unpaywall: `query_unpaywall`
+## T-Query-Unpaywall: `query_unpaywall`
 
 Queries Unpaywall for the open access PDF locations of a paper by its DOI. Used when the paper is
 not available on arXiv.
