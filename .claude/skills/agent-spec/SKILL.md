@@ -50,9 +50,12 @@ Follow the format rules below and the templates.
 - **New agent**: create the directory from the templates.
 - **Changed agent**: edit only the affected sections. Keep the tool and procedure codes stable: a
   renamed tool keeps its code unless its purpose changes; a removed tool's code is not reused.
-- **Changelog**: one row per **deployment**, i.e. per merge to `main`. Changes not merged yet go
-  to a single `unreleased` row at the top, which collects all of them until the merge; on the
-  merge, fill in its date and merge commit.
+- **Changelog**: the date of a row is the day the specification is updated (today), regardless
+  of when the change is deployed. Check with `git log main..HEAD -- docs/agents_spec/<agent_name>/`
+  whether the top row was added on the current branch:
+  - **yes**: add the changes to that row and bump its date to today;
+  - **no**: ask the user whether to add a new row at the top or to extend the top row (bumping
+    its date). Do not decide it yourself.
 
 ### 3. Cross-check
 
@@ -113,9 +116,8 @@ Exactly three `##` sections:
    "Extractions cannot be undone", "Each resolution is independent". Not here: implementation
    details (how the tools are served, in-process endpoints, checkpointers, span coupling) and
    inconsistencies of the current code (report those to the user).
-3. **Changelog**: a table `| Date | Merge commit | Changes |`, newest first, one row per merge to
-   `main` (see the workflow). Dates are `YYYY-MM-DD`; the `unreleased` row has `-` as the merge
-   commit. List the changes of a row as short items separated by `<br>`.
+3. **Changelog**: a table `| Date | Changes |`, newest first (see the workflow for when to add a
+   row). Dates are `YYYY-MM-DD`. List the changes of a row as short items separated by `<br>`.
 
 ### inputs_outputs.md
 

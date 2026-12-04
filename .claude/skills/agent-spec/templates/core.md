@@ -42,8 +42,9 @@ a bold one-sentence claim. No implementation details. -->
 
 ## Changelog
 
-<!-- One row per merge to main, newest first. Unmerged changes go to the `unreleased` row. -->
+<!-- Newest first. The date is the day of the update. Within one branch, extend the top row and
+bump its date; otherwise ask the user whether to add a new row. -->
 
-| Date | Merge commit | Changes |
-| --- | --- | --- |
-| unreleased | - | <change><br><change> |
+| Date | Changes |
+| --- | --- |
+| <YYYY-MM-DD> | <change><br><change> |

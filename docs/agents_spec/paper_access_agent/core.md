@@ -53,6 +53,6 @@ flowchart TD
 
 ## Changelog
 
-| Date | Merge commit | Changes |
-| --- | --- | --- |
-| unreleased | - | Initial version: ReAct agent resolving a citation signature with the `scrape_metadata_from_openalex`, `has_arxiv_html_version`, `is_arxiv_pdf_location_correct` and `query_unpaywall` tools.<br>Single OpenAlex search, no retries.<br>Source preference: arXiv HTML, arXiv PDF, Unpaywall PDF. |
+| Date | Changes |
+| --- | --- |
+| 2026-11-22 | Initial version: ReAct agent resolving a citation signature with the `scrape_metadata_from_openalex`, `has_arxiv_html_version`, `is_arxiv_pdf_location_correct` and `query_unpaywall` tools.<br>Single OpenAlex search, no retries.<br>Source preference: arXiv HTML, arXiv PDF, Unpaywall PDF. |

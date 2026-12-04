@@ -60,6 +60,6 @@ flowchart TD
 
 ## Changelog
 
-| Date | Merge commit | Changes |
-| --- | --- | --- |
-| unreleased | - | Initial version: ReAct agent composing a footnote with the `get_element_content`, `extract_paragraph_citation`, `extract_whole_paragraph`, `extract_figure`, `extract_equation` and `set_footnote_title` tools.<br>Fuzzy matching of citation anchors.<br>Footnote ordered by the source positions of the extracted components, with the source sections reproduced up to `drop_sections_from_level`.<br>Final answer limited to the prelude of the footnote. |
+| Date | Changes |
+| --- | --- |
+| 2026-11-22 | Initial version: ReAct agent composing a footnote with the `get_element_content`, `extract_paragraph_citation`, `extract_whole_paragraph`, `extract_figure`, `extract_equation` and `set_footnote_title` tools.<br>Fuzzy matching of citation anchors.<br>Footnote ordered by the source positions of the extracted components, with the source sections reproduced up to `drop_sections_from_level`.<br>Final answer limited to the prelude of the footnote. |
